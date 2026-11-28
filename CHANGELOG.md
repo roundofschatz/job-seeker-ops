@@ -2,6 +2,10 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
+## 0.10.1 · resume-ops 2.8.2: two measured results stay two
+
+resume-ops 2.8.2, copied from its v2.8.2 release, with 2.8.1 inside it. Both came from the 2.8.0 test runs the same day. Pushed to write every claim at its largest size, two summaries said "halved" where the evidence held two runs, 40% and 50%: two measured results now stay two, and `draft_review.py` flags "halved," "doubled" and "tripled" for a check. One build put an internship from before the career count into the earlier-career line, and the reader counted a year too many: work from before the count now stays off the page or says what it was. The marketplace's resume-ops entry points at v2.8.2.
+
 ## 0.10.0 · resume-ops 2.8.0: the size rule pushes; the packet builder picks the same copy everywhere
 
 Changed:
