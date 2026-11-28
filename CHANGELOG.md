@@ -2,6 +2,10 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
+## 0.9.1 · resume-ops 2.7.1: the head-count flag passes a line that names the whole group
+
+resume-ops 2.7.1, copied from its v2.7.1 release. Its new head-count flag fired on "the whole firm, 130 employees in 12 offices," a line that already says it was everyone. Found in the 2.7.0 test runs the same day. The marketplace's resume-ops entry points at v2.7.1.
+
 ## 0.9.0 · resume-ops 2.7.0: the resume argues the case
 
 The owner's red team of November 28, 2026 found that resume-ops only defended: its rules stopped invented facts and its checks caught faults, and nothing pushed a true claim to its full size. resume-ops 2.7.0 adds that half and writes the guard in beside it. This brings it in.
