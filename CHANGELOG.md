@@ -2,6 +2,21 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
+## 0.9.0 · resume-ops 2.7.0: the resume argues the case
+
+The owner's red team of November 28, 2026 found that resume-ops only defended: its rules stopped invented facts and its checks caught faults, and nothing pushed a true claim to its full size. resume-ops 2.7.0 adds that half and writes the guard in beside it. This brings it in.
+
+Changed:
+
+- resume-ops 2.7.0, copied from its v2.7.0 release (commit da5790b). Make the case before any line is written: rank what to prove, then read the whole career. Write each claim at its largest true size, and test it against the interviewer's next question and a reference. Search the whole career before asking or calling a gap. Years in a related field come from the dated roles. No fixed summary length: `draft_review.py` asks for a reread past 120 words, never a cut, and flags a head count for a second look. A blind review's "claimed without proof" means write the proof on the page when the evidence holds it. Its changelog has the full list.
+- `.claude-plugin/marketplace.json`: resume-ops's entry points at v2.7.0.
+- `README.md`: names resume-ops 2.7.0.
+
+Checked:
+
+- The copy check (`tools/sync_bundled.py --check`) and the unit tests.
+- resume-ops's 357 tests, in its own repository.
+
 ## 0.8.1 · cover letter: a job title with "Manager" passes the header check
 
 Found while testing the job search starter on November 23, 2026. `check_letter.py` took the word "manager" out of every header line, to skip a recipient line like "Hiring Manager", and the Re: line went through the same step. A posting titled "Care Manager (BH Licensed)" came out as "Care BH Licensed", which no file holds, so the letter failed with a Re: line copied from the posting word for word.
