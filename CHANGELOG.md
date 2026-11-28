@@ -2,6 +2,19 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
+## 0.10.0 · resume-ops 2.8.0: the size rule pushes; the packet builder picks the same copy everywhere
+
+Changed:
+
+- resume-ops 2.8.0, copied from its v2.8.0 release. A count of people gives way to the group the evidence names, the size pass is a step before the build, the brief's SIZE line says what was raised and what was held back, and the summary's career years have to add up from the page. `term_coverage.py` keeps capitalized two-letter terms like AI, and `requirement_check.py` reads the requirement headings it missed and sets aside form steps, pay text and copy about the job. Its changelog has the full list.
+- `skills/submission-review/scripts/build_packet.py` 0.4.1: it walks folders in sorted order when it looks for plainspeak-writer, so when two identical copies sit in different folders, the same one is kept on every computer. Before, the order came from the file system, and `test_discovery_counts_matching_copies_once_and_stops_on_copies_that_differ` failed on some machines.
+- `.claude-plugin/marketplace.json`: resume-ops's entry points at v2.8.0.
+
+Checked:
+
+- The copy check, and every unit test, with none failing.
+- resume-ops's 368 tests, in its own repository.
+
 ## 0.9.1 · resume-ops 2.7.1: the head-count flag passes a line that names the whole group
 
 resume-ops 2.7.1, copied from its v2.7.1 release. Its new head-count flag fired on "the whole firm, 130 employees in 12 offices," a line that already says it was everyone. Found in the 2.7.0 test runs the same day. The marketplace's resume-ops entry points at v2.7.1.

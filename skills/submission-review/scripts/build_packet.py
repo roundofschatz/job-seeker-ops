@@ -41,7 +41,7 @@ try:
 except ImportError:  # a Python built without expat can't read Word files at all
     pyexpat = None
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 # type: (label for the manifest, checker surface, default readers)
 TYPES = {
@@ -326,6 +326,7 @@ def find_voice_dirs(roots):
         if not root.is_dir():
             continue
         for dirpath, dirnames, filenames in os.walk(root):
+            dirnames.sort()   # the same order on every file system, so the same copy wins
             here = Path(dirpath)
             depth = len(here.relative_to(root).parts)
             if here.name == "plainspeak-writer" and "SKILL.md" in filenames and is_voice_dir(here):
