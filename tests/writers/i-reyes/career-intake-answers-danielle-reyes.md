@@ -36,7 +36,7 @@ Keep kids in school and out of trouble. Make a plan with each kid and their fami
 
 ### How many people, how much money, or how much work do you handle in a week?
 <!-- id: work-size -->
-28 kids on my caseload right now, ages 12 to 18. I see most of them every week. I also ran the monthly family nights for the program, usually 20 to 30 families come. I trained 6 new case managers last year.
+28 kids on my caseload right now, ages 12 to 18. I see most of them every week. I also ran the monthly family nights for the program, usually 20 to 30 families come. I trained 6 new case managers in 2024.
 
 ### What are you really great at about your job?
 <!-- id: work-great-at -->

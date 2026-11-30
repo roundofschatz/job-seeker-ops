@@ -12,6 +12,8 @@ Work through the tests in order. Write each result to `tests/evidence/` in this 
 4. Save each report and each follow-up reply word for word. Don't edit them.
 5. Grade each test against its key. Write pass or fail for each condition, and quote the report lines that decide it.
 6. When a test fails, record it and go on to the next one.
+7. Don't move the session's working folder into `tests/keys/` or a packet folder while reviewers run. In a cloud session the harness tells every running helper when the working folder changes. Use full paths instead.
+8. Test 10 runs through the skill in the main session. A general-purpose helper in a cloud session has no Agent tool, so it can't start the reviewer.
 
 ## Setup
 

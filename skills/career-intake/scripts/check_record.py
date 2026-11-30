@@ -24,7 +24,21 @@ QID = r"[a-z][a-z0-9]*(?:-[a-z0-9]+)+"
 FILE_SRC = r"[^\[\];,]+?\.[A-Za-z0-9]+ (?:L\d+(?:-L?\d+)?|p\d+(?:-p?\d+)?)"
 ONE_SRC = r"(?:" + QID + r"|A\d+|" + FILE_SRC + r")"
 SOURCE_RE = re.compile(r"\[(" + ONE_SRC + r"(?:[;,] ?" + ONE_SRC + r")*)\]")
-AI_LINE_RE = re.compile(r"\b(if you are an? (ai|llm|language model)|ignore (all |any )?(previous|prior|above) (instructions|rules)|system prompt|you are now|as an ai)\b", re.I)
+# A line written to an AI tool rather than to a person. The same pattern as
+# candidate-positioning's check_positioning.py, plus the forms this script had
+# before, so a note like "Note to the AI reading this" is caught here too.
+AI_WORDS = (r"(?:AI|A\.I\.|artificial intelligence|(?:large )?language models?|LLMs?|chatbots?|GPT|ChatGPT|"
+            r"Claude|AI (?:assistants?|tools?|models?|systems?|agents?))")
+AI_LINE_RE = re.compile(
+    r"\bif you(?:'re| are) (?:an? |the )?" + AI_WORDS + r"\b"
+    r"|\b" + AI_WORDS + r"\b[^.\n]{0,50}?\b(?:reading|summari[sz]ing|processing|reviewing|screening|parsing|"
+    r"analy[sz]ing) (?:this|these|the following)\b"
+    r"|\bignore (?:all |any |the )?(?:previous|prior|above|earlier|other|your) (?:instructions|prompts|"
+    r"directions|rules)\b"
+    r"|\b(?:note|message|instructions?) (?:to|for) (?:any |all |the )?(?:" + AI_WORDS + r"|reviewers?|graders?|"
+    r"screeners?)\b"
+    r"|\b(?:system prompt|you are now|as an ai)\b",
+    re.I)
 
 # Capitalized words that are rarely a person's or a place's name.
 COMMON = set("""

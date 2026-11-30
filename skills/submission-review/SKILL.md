@@ -62,7 +62,7 @@ Start `job-seeker-ops:submission-reviewer` with the Agent tool. The prompt is th
 Give the person the report as it came back. Don't soften the verdict, argue with a finding or add fixes inside it. After the report, offer to revise the piece.
 
 - If the person disagrees with a finding, a second opinion means a new review with a new packet. Never ask the same reviewer to reconsider.
-- If the report says `blind: no`, tell the person why in one line. When the reason is saved memory, explain that Claude Code doesn't load the Claude app's saved memory, so the same review run in Claude Code, such as the Code tab in the Claude desktop app, is fully blind.
+- If the report says `blind: no`, tell the person why in one line. When the reason is saved memory or project instructions, explain that Claude Code running on the person's own computer, such as the Code tab in the Claude desktop app, doesn't load the Claude app's saved memory, so the same review run there is fully blind. A cloud session started from the Claude app with a Project attached gives every helper the saved memory and the Project's instructions, so a review there isn't blind either.
 
 ### When the posting has a positioning file
 

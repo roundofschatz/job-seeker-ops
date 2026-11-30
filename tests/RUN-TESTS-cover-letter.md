@@ -10,6 +10,8 @@ These tests check that cover-letter writes from three files only, stops where it
 4. Save every message a helper sends the person, word for word, with `tests/tools/scan_transcript.py --handback`.
 5. Grade each test against its key, and quote the file, the script output or the message that decides it.
 6. When a test fails, record it and go on to the next one.
+7. Don't move the session's working folder into `tests/keys/` or a packet folder while helpers run. In a cloud session the harness tells every running helper when the working folder changes, so the move points them at the keys. Use full paths instead.
+8. Test 9 needs a helper that can start the reviewer. In a cloud session, a helper started with the Agent tool gets no Agent tool of its own, so cover-letter takes its "reviewer missing" branch. Record test 9 as not tested there, or run the letter skill in the main session.
 
 ## Setup
 

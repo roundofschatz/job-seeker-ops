@@ -98,7 +98,7 @@ The reviewer never sees how the piece was made. The chat that wrote your letter 
 
 **Checking against your case.** When the posting has a positioning file, Claude checks the piece against it after the report, under its own heading. The check looks at four things: whether the reviewer's first reaction matches the one line your case wants the reader to believe, whether a must-fix finding falls on one of your gaps or the hiring team's doubts, which proof points made it onto the page, and whether any phrase from the file's list of things to keep off the page shows up. The reviewer never sees that file, so the review itself stays blind.
 
-**One limit in Cowork.** Cowork gives every helper your account's saved memory, and no setting in the plugin can turn that off. If your saved memory holds your career history, a Cowork review sees it and says "blind: no." For a fully blind review, run it in Claude Code, such as the Code tab in the Claude desktop app, which doesn't load the Claude app's saved memory.
+**One limit in Cowork and cloud sessions.** Cowork gives every helper your account's saved memory, and no setting in the plugin can turn that off. If your saved memory holds your career history, a Cowork review sees it and says "blind: no." For a fully blind review, run it in Claude Code on your own computer, such as the Code tab in the Claude desktop app, which doesn't load the Claude app's saved memory. A cloud session started from the Claude app with a Project attached gives every helper your saved memory and the Project's instructions, the same as Cowork.
 
 ### What the report holds
 

@@ -2,6 +2,29 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
+## 0.11.1 · Fixes from the first full live test in a cloud session
+
+On November 30, 2026, every live suite ran on 0.11.0 in a cloud session, along with the first live run of career intake, on writer I. Writer I is built on the shape of the first real person to use the workbook, with none of their details. The results are in `tests/RESULTS.md`, under "Every live suite on 0.11.0, in a cloud session". The fixes:
+
+Changed:
+
+- `skills/career-intake/scripts/check_record.py`: the check for a line aimed at an AI tool missed "Note to the AI reading this", which writer I's answers plant. It now uses the same pattern as candidate-positioning's `check_positioning.py`.
+- `skills/cover-letter/SKILL.md`: when a posting speaks to AI tools, quote the whole line to the person word for word. Quoting it isn't following it, and the phrase still goes in no file and no command. A run had given the line number and a paraphrase.
+- `skills/submission-review/SKILL.md` and `README.md`: a cloud session started from the Claude app with a Project attached gives every helper the saved memory and the Project's instructions, so a review there isn't blind. Claude Code on the person's own computer, such as the Code tab in the desktop app, still is. Both used to say any Claude Code session is fully blind.
+- `tests/writers/i-reyes/`: the workbook said she trained six case managers "last year", where her resume says 2024. It now says 2024, so only the two planted conflicts remain.
+- `tests/keys/cl-e.md`: test 10 now describes the header 0.6.0 set (the date, the recipient and a Re: line) in place of 0.5.0's two-line header.
+- `tests/RUN-TESTS.md` and `tests/RUN-TESTS-cover-letter.md`: don't move the working folder into `tests/keys/` or a packet folder while helpers run, since a cloud session tells every running helper about the move. Run submission-review test 10, and cover-letter test 9, in the main session, since a helper there can't start the reviewer.
+
+Added:
+
+- `tests/evidence/`: the four `-cloud-0.11.0.md` files, with every helper message and reviewer report from the run.
+- Unit tests for the widened check, including that writer I's note is caught.
+
+Checked:
+
+- Every unit test: 236 run, 235 pass and 1 is skipped.
+- plainspeak-writer's check finds no HARD hits in any changed file.
+
 ## 0.11.0 · plainspeak-writer 1.11.1: Humanizer's patterns, measured on human writing
 
 On November 30, 2026, the owner compared plainspeak-writer with Humanizer, an open-source skill built on Wikipedia's "Signs of AI writing", and ruled to bring Humanizer's patterns in, taking the more human position wherever the two disagree. plainspeak-writer 1.11.0 added them, each placed as a block or a warning by how often it shows up in about a million words of edited human writing from 1961. Before this plugin took it in, its own 252 test files were checked with the old and new versions side by side, and they found three false alarms the 1961 writing couldn't: "must-have" blocked as sales language, title-case headings that hold job titles warned, and handback labels warned. plainspeak-writer 1.11.1 fixes all three, and this copies 1.11.1.
