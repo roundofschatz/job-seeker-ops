@@ -2,6 +2,20 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
+## 0.11.0 · plainspeak-writer 1.11.1: Humanizer's patterns, measured on human writing
+
+On November 30, 2026, the owner compared plainspeak-writer with Humanizer, an open-source skill built on Wikipedia's "Signs of AI writing", and ruled to bring Humanizer's patterns in, taking the more human position wherever the two disagree. plainspeak-writer 1.11.0 added them, each placed as a block or a warning by how often it shows up in about a million words of edited human writing from 1961. Before this plugin took it in, its own 252 test files were checked with the old and new versions side by side, and they found three false alarms the 1961 writing couldn't: "must-have" blocked as sales language, title-case headings that hold job titles warned, and handback labels warned. plainspeak-writer 1.11.1 fixes all three, and this copies 1.11.1.
+
+Changed:
+
+- The copy of plainspeak-writer, to 1.11.1 from its `v1.11.1` tag. Its check adds 14 blocks, among them a contrast split across two sentences ("This doesn't mean X. It means Y."), stock closers, inflated significance, unnamed authority ("experts say"), chatbot residue and a cluster of three AI words like "crucial", "pivotal" and "showcase" within 500 words. It adds 15 warnings, among them "serves as" for "is", stacked qualifiers and three sentences in a row that open on the same word, which warns at every run on letters and blurbs. "This isn't X. It's Y." moves from a warning to a block. "Rather than", "not only... but also", a single real hedge and title-case headings stay allowed. Its changelog has the full list and the evidence for each.
+- `.claude-plugin/marketplace.json`: the plainspeak-writer entry, for installing it on its own, moves to 1.11.1 and its tag. `README.md` names 1.11.1.
+
+Checked:
+
+- The copy check, and every unit test: 234 run, 233 pass and 1 is skipped, since LibreOffice isn't installed.
+- plainspeak-writer's check on this plugin's 252 test files, on the letter surface, against 1.10.0's report. It adds 2 blocks, both on Claude's own chat lines in test transcripts ("Want me to revise the resume?"), and 9 warnings: "commitment to" 5 times, a bold label that its item opens by repeating twice, three divider lines once and three sentences opening on the same word once. No test letter that passed before now blocks.
+
 ## 0.10.1 · resume-ops 2.8.2: two measured results stay two
 
 resume-ops 2.8.2, copied from its v2.8.2 release, with 2.8.1 inside it. Both came from the 2.8.0 test runs the same day. Pushed to write every claim at its largest size, two summaries said "halved" where the evidence held two runs, 40% and 50%: two measured results now stay two, and `draft_review.py` flags "halved," "doubled" and "tripled" for a check. One build put an internship from before the career count into the earlier-career line, and the reader counted a year too many: work from before the count now stays off the page or says what it was. The marketplace's resume-ops entry points at v2.8.2.

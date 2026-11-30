@@ -2,10 +2,10 @@
   "about": "Skills this plugin carries as exact copies of one commit of their own repositories. tools/sync_bundled.py writes them and this record, and tests/unit/test_bundled.py checks both. Change a skill in its own repository, never here.",
   "skills": {
     "plainspeak-writer": {
-      "version": "1.10.0",
+      "version": "1.11.1",
       "repository": "https://github.com/roundofschatz/plainspeak-writer",
-      "ref": "v1.10.0",
-      "commit": "2ebcf375053d19fa05820d96b249902832e08086",
+      "ref": "v1.11.1",
+      "commit": "0723c83a4679ddb4915bcc5d254c4547c19d86f4",
       "source": ".",
       "left_out": [
         ".github/",
@@ -13,21 +13,21 @@
         "tests/"
       ],
       "files": {
-        "CHANGELOG.md": "83782e7db4e99969af3ad4c3bcf94d9c07e3568e2a6bfdf779b953426b2b8a61",
+        "CHANGELOG.md": "05b221d51066926e69ccc465a42003a35bc7d6b9ab2be8773e4d6b9e3e9981fb",
         "LICENSE": "497979ecc48796848595b2fb4b711eecaf630da0b090bce8f071397e1f79cd3f",
-        "README.md": "671017b18c90bcb6e01cf28aed186f23f85dcf9158f46d1da1f0052e9d75a344",
-        "SKILL.md": "5b3356c2b7639f5688499adc7c14e4354a3b8747c1cc6cd5de6dfd5dc79d33de",
-        "references/formats/brand-narrative.md": "ce9c6c0a5fa0daccaa24ef586b8fe247cecb70f5ddf28dedff4c9ae6f583f3d8",
-        "references/formats/letter.md": "15638dd1f95920a13d67b5f457f3e8b25eeffed0107e5b55d8a0a307c714ae19",
+        "README.md": "2c1d60a5e6603249a959dd7c24e9b8220412da600611c04e8f7d5a70b2daefcd",
+        "SKILL.md": "06a987a07b90aa2faef87a1901e7c6bcd0087ce47f61a679574912e955f5e63d",
+        "references/formats/brand-narrative.md": "f25796782618261f5930b22ac2161426cbb7e540b0fb67ca3427e656b05dd6bf",
+        "references/formats/letter.md": "bfc9fa15ffa3b9a2351f6b0a3440a66fff41d7bf525eef7cb3e83fd4587478d1",
         "references/formats/linkedin.md": "0b3e8a926032393d2600246827df4621891d36ba6c2dd10f002d56282c11f1a2",
-        "references/formats/proposal.md": "146fc0864fcd9b04aec7657e93222e594cf2be2e50789041874492989d23c053",
+        "references/formats/proposal.md": "61f7988a51e6fb3f57ffe34c4755256510d3223f6938d643e353852902fef104",
         "references/formats/think-piece.md": "0121e6bcedf4632b7cc399ca9caf8e428d8cfef41b55b83200bcb437b888aa5a",
         "references/formats/workshop.md": "1c5539a22e0b354cea0b67c8631e1a03b447528d6dc394297f209711f783ae7f",
-        "references/full-check.md": "2549fcef0519512d317f37a2abcf4968bb970452a5c3d49f95b58e1c8552803c",
+        "references/full-check.md": "2570f4f4446667a4cf01d3c3e886d213dc4f0f37fa6fc2159bebf24ab5e25071",
         "references/samples.md": "681344d98622fcd2d3269ab5cef3c6f67368b1cbc4714b6347288c8ce01c1f5e",
-        "references/tells.md": "1edd21a42b0f95102ee1eedab2669055736c3bd16b6b6bdd97d210170dd6ca41",
-        "references/voice.md": "7595d6d8f13a2726981ac6fb4715ff61d9e6a8738cd7f540ddc9251e6083d2b7",
-        "scripts/check_voice.py": "ff5d3f2c41f919f8194c9e7f3df4bcc0175d61b86ca1bddbede91ba7bfeef19d"
+        "references/tells.md": "893f2660aa3958c81ad4c3cb81da738db940491dde067ddeea36d3de87433eaf",
+        "references/voice.md": "623defaae8029e514243728b7e255e27cc834960c983bd582a2528346b6bc46f",
+        "scripts/check_voice.py": "b64c41a1754b185d01b024797d9840f80e53c2545c1f6118d164bc982c7d75fa"
       }
     },
     "resume-ops": {
