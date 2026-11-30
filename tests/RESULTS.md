@@ -364,3 +364,12 @@ cl-b1's second review said Fix first, over the line "The first quarter after the
 
 The unit tests: 184 of 184 pass once the package is built from the release commit.
 
+
+## A real person runs career intake, late November 2026
+
+- Who: the first person other than the owner to use the plugin, a friend of the owner's who is changing fields and whose client work is confidential by law. Nothing personal goes in this file, and none of their files are in this repository.
+- Where: their own private job-search repository, made from the owner's starter for it on November 23, 2026. Its sessions load job-seeker-ops from this repository's marketplace with no version locked, so they ran whatever version the marketplace served that week: 0.8.1 from November 23, with resume-ops 2.6.0, until 0.9.0 on November 28.
+- What ran: the workbook, offline, answered in full and saved as one answers file on November 23. Then career intake on that file, and the base resume step after it.
+- What the owner reports: nothing went wrong. The career record and the aim file kept every name and every private answer off them. The base resume came out light on evidence.
+- What it showed that the made-up writers didn't: confidential client work with no proof to share, two questions the person couldn't answer (what proof would look like, and who they know in the fields they want), a client named in a story, a total changed by hand with its parts left blank, and four targets in four different fields. Writer I and `RUN-TESTS-intake.md`, added in 0.11.1, are built on that shape, with none of the person's details.
+- On the light resume: if the resume step ran before November 28, it ran on resume-ops 2.6.0. resume-ops 2.7.0 that day added the rules that write each claim at its largest true size. Intake test 9 now checks the other half, that the record gives resume-ops enough to build on.
