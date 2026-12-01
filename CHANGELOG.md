@@ -33,14 +33,20 @@ Changed:
 
 Added:
 
-- `tests/evidence/`: `01-isolation-claude-code-0.11.1.md`, `02-memory-claude-code-0.11.1.md`, `07-seeded-claude-code-0.11.1.md` and `cover-letter-claude-code-0.11.1.md`.
+- `tests/evidence/`: `01-isolation-claude-code-0.11.1.md`, `02-memory-claude-code-0.11.1.md`, `07-seeded-claude-code-0.11.1.md`, `cover-letter-claude-code-0.11.1.md` and `16-second-direction-claude-code-0.11.1.md`, plus a 0.11.1 re-run appended to `15-own-files.md`.
 - `tests/unit/test_scan_transcript.py`: 15 tests over the line between opening a forbidden file and citing it, including that a real read still fails, that a write *to* the file still fails, that an unterminated heredoc stays conservative, and that a citation never hides a leaked line in the same run.
 
 Checked:
 
 - Every unit test: 251 run, 249 pass and 2 are skipped. Both skips are conditions of a fresh clone: no sibling skill repository beside it, and no package in `dist/`.
 - Submission review tests 1, 2 and 7 pass, test 2 with `blind: yes`. Cover letter tests 1, 4, 5, 8, 9, 10, 11, 12, 13, 17, 18, 19 and the cl-f1 half of 7 pass across four runs.
-- plainspeak-writer's check finds no HARD hits in `scan_transcript.py` or its new test. The three it finds in this file are older lines, unchanged here. The evidence files quote reviewers and letters word for word, so their hits are quoted text.
+- Submission review test 16 was rerun in full and passes on all four conditions, so it no longer rests on the cloud run plus an inference from test 2.
+- Test 15 ran again on 1.11.1 over 102 tracked files. Everything is clean or quoted apart from three bullets in this file that meet S04, a block 1.11.0 added, and which are left as they are because they record released versions.
+- plainspeak-writer's check finds no HARD hits in `scan_transcript.py` or its new test. The evidence files quote reviewers and letters word for word, so their hits are quoted text.
+
+Still open, and not for this repository:
+
+- **resume-ops writes a title the person doesn't hold.** On the November 30 run it put "receiving lead" in writer E's resume summary, taken from a proof heading, where her title is "Warehouse Lead". The fix belongs in `https://github.com/roundofschatz/resume-ops`: `bundled.json` carries resume-ops as an exact copy of `v2.8.2`, hash-pinned per file and checked by `tests/unit/test_bundled.py`, and it says to change a skill in its own repository and never here. The resume that showed it was built in the cloud session and never committed, so the repository holds nothing that reproduces it; the committed `Renata-Castillo-Resume.docx`, built by 2.4.0, has a clean summary. Closing it means a change and a release in resume-ops, then `tools/sync_bundled.py` here and a version bump.
 
 ## 0.11.0 · plainspeak-writer 1.11.1: Humanizer's patterns, measured on human writing
 
