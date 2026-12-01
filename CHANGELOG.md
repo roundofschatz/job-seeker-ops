@@ -2,6 +2,28 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
+## 0.11.2 · resume-ops 2.8.3, where a title is copied and never paraphrased
+
+resume-ops 2.8.3, copied from its v2.8.3 release. It closes the one defect the 0.11.1 tests left open and could not fix here. On the November 30 run a build called writer E's middle role a "receiving lead", read off that role's own bullet, "led a receiving team of 12", where her record says "Warehouse Lead". An invented title is a factual misstatement on a document the candidate sends, and it is the claim a background check always reaches.
+
+The latitude sat in resume-ops's summary rules, and it opened across 2.6.0 and 2.7.0, when free prose about the run of work replaced the summary's slots and none of the three rules that ask for paraphrase excepted a title. In 2.8.3 a title is copied everywhere it reaches the page, never shortened, never generalized, and never read off the duties a bullet lists. The paraphrase rules now except it, and `draft_review.py` fails a title the candidate's roles don't hold, with `--record FILE` reading each title against the evidence it was copied from. Its changelog has the full list.
+
+resume-ops left the two smaller notes from the same run alone and recorded why. The summary repeating two bullets is its own rule, which several sources and a live test back, so reversing it needs its own evidence. The four positioning words missing from writer E's page are advisory, and `positioning_check.py --resume` already reports them.
+
+Changed:
+
+- `skills/resume-ops/`: the 2.8.3 copy, 25 files from `599a0d2`. `CHANGELOG.md`, `SKILL.md`, `references/document.md`, `references/sources.md`, `references/writing.md` and `scripts/draft_review.py` change, and the other 19 files are the same bytes.
+- `bundled.json`: resume-ops at 2.8.3, commit `599a0d2`, tag `v2.8.3`, with every file's hash.
+- `.claude-plugin/marketplace.json`: the resume-ops entry points at `v2.8.3`.
+- `.claude-plugin/plugin.json`: version 0.11.2.
+- `README.md` names resume-ops 2.8.3.
+
+Checked:
+
+- The unit tests: 251 run, 249 pass and two skip on Windows with Python 3.12.10. `test_bundled.py` checks all 25 hashes, and it caught the README and the marketplace ref before this entry was written.
+- plainspeak-writer 1.11.1's checker on this file and the README.
+- No test ran against this copy. The suites in `tests/RESULTS.md` graded 0.11.1, and resume-ops's own 392 tests graded 2.8.3 in its repository, 22 of them new and all failing on v2.8.2. A live run of resume-ops on this copy is still open.
+
 ## 0.11.1 · Fixes from the first full live test in a cloud session
 
 On November 30, 2026, every live suite ran on 0.11.0 in a cloud session, along with the first live run of career intake, on writer I. Writer I is built on the shape of the first real person to use the workbook, with none of their details. The results are in `tests/RESULTS.md`, under "Every live suite on 0.11.0, in a cloud session". The fixes:
@@ -41,12 +63,12 @@ Checked:
 - Every unit test: 251 run, 249 pass and 2 are skipped. Both skips are conditions of a fresh clone: no sibling skill repository beside it, and no package in `dist/`.
 - Submission review tests 1, 2 and 7 pass, test 2 with `blind: yes`. Cover letter tests 1, 4, 5, 8, 9, 10, 11, 12, 13, 17, 18, 19 and the cl-f1 half of 7 pass across four runs.
 - Submission review test 16 was rerun in full and passes on all four conditions, so it no longer rests on the cloud run plus an inference from test 2.
-- Test 15 ran again on 1.11.1 over 102 tracked files. Everything is clean or quoted apart from three bullets in this file that meet S04, a block 1.11.0 added, and which are left as they are because they record released versions.
+- Test 15 ran again on 1.11.1 over 102 tracked files. Everything is clean or quoted apart from three bullets in this file that meet S04, a block 1.11.0 added. The owner asked for those three to be rewritten, so each now says the same facts as a plain sentence and this file passes on its own.
 - plainspeak-writer's check finds no HARD hits in `scan_transcript.py` or its new test. The evidence files quote reviewers and letters word for word, so their hits are quoted text.
 
 Still open, and not for this repository:
 
-- **resume-ops writes a title the person doesn't hold.** On the November 30 run it put "receiving lead" in writer E's resume summary, taken from a proof heading, where her title is "Warehouse Lead". The fix belongs in `https://github.com/roundofschatz/resume-ops`: `bundled.json` carries resume-ops as an exact copy of `v2.8.2`, hash-pinned per file and checked by `tests/unit/test_bundled.py`, and it says to change a skill in its own repository and never here. The resume that showed it was built in the cloud session and never committed, so the repository holds nothing that reproduces it; the committed `Renata-Castillo-Resume.docx`, built by 2.4.0, has a clean summary. Closing it means a change and a release in resume-ops, then `tools/sync_bundled.py` here and a version bump.
+- **resume-ops writes a title the person doesn't hold.** On the November 30 run it put "receiving lead" in writer E's resume summary, taken from a proof heading, where her title is "Warehouse Lead". The fix belongs in `https://github.com/roundofschatz/resume-ops`: `bundled.json` carries resume-ops as an exact copy of `v2.8.2`, hash-pinned per file and checked by `tests/unit/test_bundled.py`, and it says to change a skill in its own repository and never here. The resume that showed it was built in the cloud session and never committed, so the repository holds nothing that reproduces it; the committed `Renata-Castillo-Resume.docx`, built by 2.4.0, has a clean summary. Closing it means a change and a release in resume-ops, then `tools/sync_bundled.py` here and a version bump. Closed in 0.11.2.
 
 ## 0.11.0 · plainspeak-writer 1.11.1: Humanizer's patterns, measured on human writing
 
