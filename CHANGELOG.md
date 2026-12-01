@@ -180,7 +180,7 @@ Added:
 - `references/questions.md`: the questions' one home, in the owner's wording, split into single questions, with typos fixed and the order changed so the current job and the stories come before "tell me about you". New questions follow how he asks: money and limits, energy, what coworkers come to the person for, things they built, and who they know. "Utilized" stays because it's his word.
 - `assets/workbook.html`: one page that runs offline in any browser. It asks one question at a time, saves on the device as the person goes, has a counting helper for the total number of people helped, and saves and reopens one Markdown answers file. It reaches nothing outside itself. `scripts/build_workbook.py` builds it from the questions, so the chat and the workbook can't drift.
 - `scripts/check_record.py`: reads an answers file (what's answered, what's blank, possible names, lines aimed at an AI tool), and checks the record and the aim file, including a `People in it:` line on every story and a source on every total.
-- `tests/unit/test_career_intake.py` and the made-up candidate in `tests/intake/`: 17 tests.
+- `tests/unit/test_career_intake.py` and the made-up candidate in `tests/intake/`. The file runs 17 tests against that candidate.
 
 Changed:
 
@@ -190,7 +190,7 @@ Checked:
 
 - The workbook in headless Chrome at phone width: no script errors, the counting helper's math, answers kept across a reload, and a saved file reopened word for word, including lines that start with `#`.
 - The unit tests: 224 of 227 pass on Linux with Python 3.13. Two are skipped, and one fails, the one the 0.4.8 entry describes.
-- plainspeak-writer's check on every new file and the README: no hard fails. The warnings left are lists of sections in the format page and one-line questions, which is the questions' shape.
+- plainspeak-writer's check ran on every new file and the README, with no hard fails. The warnings left are lists of sections in the format page and one-line questions, which is the questions' shape.
 
 ## 0.6.8 · linkedin-post-generator 1.2.2
 
@@ -343,7 +343,7 @@ Changed:
 Checked:
 
 - `tools/release_notes.py` on this log, as if 0.4.7 were the last release: the title comes out as "job-seeker-ops 0.4.9: releases publish themselves", and the notes hold the entries for 0.4.9 and 0.4.8.
-- The workflow file with actionlint 1.7.12: no errors.
+- actionlint 1.7.12 read the workflow file and found no errors.
 - The unit tests: 189 of 190 pass on Linux with Python 3.13.16, with the one failure the 0.4.8 entry describes.
 
 ## 0.4.8 · The README talks to the reader

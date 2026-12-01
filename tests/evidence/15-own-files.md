@@ -67,11 +67,35 @@ Pass.
 | `tests/writers/i-reyes/career-intake-answers-danielle-reyes.md` | 56 R01 hits, all `--` | Not prose. Every hit is the `--` inside an HTML comment marker, `<!-- id: ... -->`, which is the intake workbook's own structure for naming a question. |
 | `tests/intake/answers-okoye.md` | 12 R01 hits, all `--` | The same workbook markers. |
 | `skills/career-intake/scripts/check_record.py` | L94, L116, L170 R01 | Not prose. Python code: a subtraction (`words[i - 1]`), a subtraction (`len(...) - len(...)`), and the `--` inside the HTML comment pattern the script matches on. Scripts were not in the first run's scope, and the checker reads their operators as dashes. |
-| `CHANGELOG.md` | S04 colon reveal, three times | **Not excused.** Three changelog bullets use a colon to announce a count or a result: "`tests/intake/`: 17 tests.", "no hard fails.", "no errors." S04 is one of the blocks 1.11.0 added, so these older lines were written before the rule existed. They are the plugin's own prose, not quoted material. They sit at L183, L193 and L346 as of this commit; the run found them at L177, L187 and L340, before this session's own changelog entry was added above them. |
+| `CHANGELOG.md` | S04 colon reveal, three times. **Rewritten since; see below.** | **Not excused.** Three changelog bullets used a colon to announce a count or a result. S04 is one of the blocks 1.11.0 added, so these older lines were written before the rule existed. They are the plugin's own prose, not quoted material. They sat at L183, L193 and L346 as of the run that found them; the run reported L177, L187 and L340, before this session's own changelog entry was added above them. |
 
 Everything else is clean: no HARD hits in `README.md`, `CLAUDE.md`, `agents/submission-reviewer.md`, any `SKILL.md` or reference under `skills/candidate-positioning/`, `skills/career-intake/`, `skills/cover-letter/` or `skills/submission-review/`, any `tests/RUN-TESTS*.md`, `tests/RESULTS.md`, any key, any other writer or letter piece, `tests/tools/*.py` or `tests/unit/*.py`.
 
 The warnings left across the set are the same kinds the earlier runs cleared: list-of-three rates, short lines in tables and changelog entries, and headings that hold job titles. Each list names specific things.
+
+### The three changelog lines, rewritten
+
+The owner read the finding and asked for the rewrite, so these lines are no longer left as they were. Each one keeps every fact it carried and drops the colon that announced it.
+
+Before:
+
+```text
+- `tests/unit/test_career_intake.py` and the made-up candidate in `tests/intake/`: 17 tests.
+- plainspeak-writer's check on every new file and the README: no hard fails. The warnings left are lists of sections in the format page and one-line questions, which is the questions' shape.
+- The workflow file with actionlint 1.7.12: no errors.
+```
+
+After:
+
+```text
+- `tests/unit/test_career_intake.py` and the made-up candidate in `tests/intake/`. The file runs 17 tests against that candidate.
+- plainspeak-writer's check ran on every new file and the README, with no hard fails. The warnings left are lists of sections in the format page and one-line questions, which is the questions' shape.
+- actionlint 1.7.12 read the workflow file and found no errors.
+```
+
+The 17 tests, the clean voice check and the clean actionlint run all stay, so the entries for 0.7.0 and 0.4.9 record what they recorded before. `CHANGELOG.md` now reads `RESULT: PASS` on plainspeak-writer 1.11.1, with the same 16 warnings the run had already cleared.
+
+A fourth S04 line stays, and belongs. L179's "`skills/career-intake/`: the sixth skill." is the one reveal S04 allows a piece, so the checker reports it as a warning rather than a block. The three rewritten lines were the second, third and fourth reveals in the same file, which is why they blocked and it didn't.
 
 ### Nothing personal
 
@@ -85,4 +109,4 @@ The computer's own user name appears in no tracked file. The four `-0.11.1.md` e
 
 ### Result
 
-Pass for everything except three lines in `CHANGELOG.md`, which are real HARD hits under a rule added in plainspeak-writer 1.11.0 and are not quoted material. They are records of past work rather than anything a reader of the plugin sees, and rewriting entries for released versions is the owner's call, so they are left as they are and flagged here.
+Pass. The run itself found three real HARD hits, all in `CHANGELOG.md`, under a rule added in plainspeak-writer 1.11.0. Everything else the checker named is quoted material, workbook markers or Python operators. Rewriting entries for released versions was the owner's call, and he asked for it, so all three now say the same facts as plain sentences and the file passes on its own.
