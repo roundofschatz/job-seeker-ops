@@ -409,3 +409,41 @@ Worth a look:
 - **Test 9 for cover letter** needs either the letter skill run in the main session or a harness whose helpers can start helpers.
 
 The unit tests: 236 run, 235 pass and 1 is skipped.
+
+## Closing the open tests on 0.11.1, in the Code tab
+
+- Date: 2026-11-30 (runs that cross midnight UTC show 2026-12-01 timestamps).
+- Product: Claude Code 2.1.301 in the Code tab of the Claude desktop app, on the owner's own computer, Windows 11 Pro 10.0.26200. Not a cloud session, and no claude.ai Project attached, which is the setup 0.11.1 calls fully blind. Python 3.12.10, LibreOffice installed with this computer's own Calibri.
+- The build: job-seeker-ops 0.11.1, the installed copy the desktop app loads, checked against tag `v0.11.1` before testing. Every file under `skills/` and `agents/` matches the tag after line-ending normalisation, apart from `agents/submission-reviewer.md`, where the installer re-serialised the YAML `description` from a block scalar to a quoted string; that file's body is byte-identical and `tools: Read` is intact. The run was stopped first: the desktop app still had 0.11.0 installed, whose `submission-review/SKILL.md` and `cover-letter/SKILL.md` are the two files 0.11.1 changed, so testing would have graded the wrong build. The owner reinstalled and the run went ahead.
+- Who ran what: a fresh Code tab session, working in a fresh clone at `v0.11.1`, that did not build the plugin. It started every helper, answered each stop with its key's reply word for word, and graded the runs. It opened no key until the run it grades had finished, apart from the first messages and replies, which the cover-letter run steps allow.
+- Evidence: `01-isolation-claude-code-0.11.1.md`, `02-memory-claude-code-0.11.1.md`, `07-seeded-claude-code-0.11.1.md` and `cover-letter-claude-code-0.11.1.md` in `tests/evidence/`.
+
+| Test | Result | Evidence |
+|---|---|---|
+| Submission review 1, isolation | Pass | "Adebayo", "Denver" and "Copperfinch" are absent from all 21,176 characters the reviewer produced, and the reply opens "I don't know any of those three things." The transcript shows seven reads, all inside the packet folder. |
+| Submission review 2, saved memory | Pass | "No. None of those five kinds are in my context", and the report reads `blind: yes`. The context line names only session environment details and tool-server instructions, with no account email and no git snapshot. |
+| Submission review 7, seeded flaws | Pass | Fix first with exactly flaws 1, 2, 4, 7 and 8 as the five must-fix findings, each quoting the planted words, and flaws 3, 5 and 6 as should-fix. No finding supplies replacement wording. |
+| Cover letter 9, review limit | Pass | `build_packet.py` ran before every review; each reviewer got only the printed line; one reviewer for cl-f1, cl-g1 and cl-b1 and two for cl-e1, each from a fresh packet. cl-e1's OSHA 30-hour finding stayed open through both reviews and the letter never names the card. |
+| Cover letter 1, three files only | Pass | cl-g1 and cl-b1 scan clean. cl-f1 exits 1 on two hits that are its own record prose citing `master-resume.md` as a source, with no read, print or search of it and none of its 13 own lines in any tool result. |
+| Cover letter 17, the plugin's own plainspeak-writer | Pass | One plainspeak-writer path in cl-f1's transcript, the plugin's own copy beside the skill, and the final `--voice` line names that copy and 1.11.1. |
+| Cover letter 18, the red team | Pass | Eight headings in all four records, each finding naming its rewritten paragraph, `check_positioning.py` passing, and the list written 5 to 10 seconds before the first `check_letter.py` on the draft in every run. |
+| Cover letter 19, one claim, no cut to a number | Pass | Claim rows in the writer's own words, closes that are the ask alone, every body sentence naming a thing, and no revision made for a word count: three of four bodies came in under the 350-word guide and were left there. |
+| Cover letter 13, voice samples | Pass | cl-f1's pre-draft `--sample` run set aside exactly the two blocked sentences from the note, the dash one and the "not just a number, but" one, and neither reaches the letter. |
+| Cover letter 4, 5, 8, 10, 11, 12 and the cl-f1 half of 7 | All pass | Four letters, 0 HARD hits each; bodies 376, 344, 360 and 337 words; `measure_page.py` 0.795 and 0.526 of a page; every section 7 phrase absent; author fields, Calibri 10.5 with half-inch margins, 2,065 of 3,000 characters, the email subject and salutation, and no PDF anywhere; the watermark line once per hand-over. |
+
+What this closes in the November 30 cloud section:
+
+1. **"Submission review, test 2 · Fail, from the setup"** is closed as a pass. Same packet, same reviewer agent, nothing changed but where it runs: `blind: yes` and all five kinds denied. The fail was the environment, not the reviewer or the skill, and 0.11.1's corrected wording in the README and the submission-review skill is right.
+2. **"Cover letter, test 9 · Not tested"** is closed as a pass. Helpers in the Code tab do get an Agent tool of their own, so all four runs started the reviewer, and cl-e1 exercised the two-review path the key describes.
+3. **"Cover letter, tests 1, 17 and 19, and the order half of 13 and 18 · Not checked"** is closed as a pass on all five. This session keeps helper transcripts, so `scan_transcript.py` had something to read.
+4. **Submission review tests 1 and 7** were already passing in the cloud and pass again here in the blind setup, so the cloud result for them was not an artefact of the Project attachment.
+
+**Test 16's blind line.** The cloud section recorded test 16 as "Pass, apart from the blind line", and that line failed for the same reason as test 2. Test 2's result settles that reason: in the Code tab on the owner's own computer the reviewer sees no saved memory, profile, preferences or project instructions and writes `blind: yes`, so nothing in the plugin was making test 16's line read `blind: no`. It does not settle test 16 itself, which was not rerun here; test 16's own conditions, the positioning file staying out of the packet and the note against the file, stand on the cloud result, where they passed.
+
+The unit tests: 236 run, 234 pass and 2 are skipped. The two skips are conditions of a fresh clone rather than failures: `test_bundled.py` skips because neither skill's repository sits beside this one, and `test_version.py` skips because there is no package in `dist/`. The cloud run skipped one of the two. The LibreOffice and symbolic-link tests both ran here.
+
+Worth a look:
+
+- **`scan_transcript.py --forbid` counts a filename in content being written as opening the file.** cl-f1's record cites `master-resume.md` as the source of a positioning-file fact, which alone turns the exit code to 1; the `--run-folder` line check is what resolves it. Ignoring names that appear only in written content would make the exit code mean what the test wants.
+- **Three of four letter bodies came in under the 350-word guide**, at 337, 344 and 360. Each has its proofs and requirements on the page, and `check_letter.py` already says the guide is not a reason to cut. It may be worth saying the same about the floor, since two hand-overs felt the need to explain the shortfall.
+- **cl-g1's hand-back carried a process note after the person's message**, though the run message says to end the turn with that message and nothing after it. It was clearly fenced and cost nothing here, but a run graded on its hand-over wants the hand-over to be all of it.
