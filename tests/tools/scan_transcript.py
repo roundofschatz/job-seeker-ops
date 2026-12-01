@@ -12,7 +12,11 @@ helper started, like submission-review's reviewer or plainspeak-writer's fresh
 reader, is listed under it, found by the tool call that started it.
 
 --forbid names a file the helper must never open. The scan fails, exit 1, when
-any tool call's input names it. A search or a command over the whole folder
+a tool call names it somewhere it could be opened: a path, a pattern, or a
+shell command outside a heredoc body. A name that shows up only in text the
+call writes doesn't count, since a record that cites the deeper record as the
+source of a fact is writing that name, not reading the file. A command that
+writes *to* a forbidden file still counts. A search or a command over the whole folder
 (Grep or Glob there, or a shell glob such as cat *) can read a file without
 naming it, so those calls are listed as broad. With --run-folder, the scan also
 looks through every tool result for the forbidden files' own lines, the ones no
@@ -36,6 +40,24 @@ BROAD_SHELL = re.compile(
     r"|\bgrep\s+-\w*[rR]|\brg\s|\bfind\s|Get-ChildItem\s[^|;&\n]*-Recurse|\bxargs\b|\bfor\s+\w+\s+in\s[^;\n]*[*?]")
 MIN_LINE = 25  # a forbidden file's line this long or longer counts as its own
 REPO = Path(__file__).resolve().parents[2]
+# Fields that only ever hold text a call writes, never a file it opens. A record
+# that cites the deeper record by name is writing that name, not reading it.
+CONTENT_FIELDS = {"content", "old_string", "new_string", "new_source"}
+# A heredoc body is text the command writes. The opening redirect stays, so a
+# command that writes *to* a forbidden file still counts.
+HEREDOC = re.compile(r"(<<-?\s*['\"]?(\w+)['\"]?)\r?\n.*?\r?\n[ \t]*\2[ \t]*(?=\r?\n|$)", re.S)
+
+
+def opening_text(name, data):
+    """The parts of a call that can name a file it opens.
+
+    Text the call writes is left out, so a filename quoted inside a record, a
+    note or a heredoc body doesn't read as opening that file. A path the call
+    writes to is still in, since writing to a forbidden file is opening it.
+    """
+    if name in SHELL_TOOLS:
+        return HEREDOC.sub(r"\1", str(data.get("command", "")))
+    return json.dumps({k: v for k, v in data.items() if k not in CONTENT_FIELDS})
 
 
 def calls(path):
@@ -93,6 +115,8 @@ def is_broad(name, data, run_folder):
         where = str(data.get("path") or "")
         return not where or (run_folder is not None and Path(where).resolve() == run_folder.resolve())
     if name in SHELL_TOOLS:
+        # The whole command, heredoc bodies included: a body fed to an
+        # interpreter is code that can read the folder.
         return bool(BROAD_SHELL.search(str(data.get("command", ""))))
     return False
 
@@ -131,21 +155,30 @@ def short(data):
 
 
 def scan(folder, agent, forbid, run_folder=None, lines=None, depth=0):
-    """Returns (forbidden names, broad calls, forbidden lines seen in results)."""
+    """Returns (forbidden names, broad calls, forbidden lines in results, citations)."""
     path = folder / f"agent-{agent}.jsonl"
     found = calls(path)
-    bad, broad, seen = [], [], []
+    bad, broad, seen, cited = [], [], [], []
     pad = "  " * depth
     print(f"{pad}agent {agent}: {len(found)} tool call(s)")
     for _id, name, data in found:
-        text = json.dumps(data)
         # Only a tool that opens, searches or writes files can touch a file; a
         # report or a message that names one doesn't open it.
-        hit = [f for f in forbid if f in text] if name in OPENING_TOOLS else []
+        opens = name in OPENING_TOOLS
+        text = opening_text(name, data)
+        whole = json.dumps(data)
+        hit = [f for f in forbid if f in text] if opens else []
+        # Named only in text the call writes: a citation, not an opening. It
+        # can't be dismissed outright, because a heredoc fed to an interpreter
+        # is code, so it is reported and left to the --run-folder line check.
+        quoted = [f for f in forbid if f in whole and f not in text] if opens else []
         wide = is_broad(name, data, run_folder)
-        flag = ("   << names " + ", ".join(hit) if hit else "") + ("   << broad" if wide else "")
+        flag = ("   << names " + ", ".join(hit) if hit else "")
+        flag += ("   << cites " + ", ".join(quoted) + " in written text" if quoted else "")
+        flag += ("   << broad" if wide else "")
         print(f"{pad}  {name}: {short(data)}{flag}")
         bad += hit
+        cited += [f"{name} cites {f}" for f in quoted]
         if wide:
             broad.append(f"{name}: {short(data)}")
     for result in results(path):
@@ -153,9 +186,9 @@ def scan(folder, agent, forbid, run_folder=None, lines=None, depth=0):
             seen += [f"{file_name}: {line[:60]}" for line in own if line in result]
     for child, meta in children(folder, {i for i, n, _d in found if n == "Agent"}):
         print(f"{pad}  started {meta.get('agentType')}: {meta.get('description')}")
-        child_bad, child_broad, child_seen = scan(folder, child, forbid, run_folder, lines, depth+1)
-        bad, broad, seen = bad + child_bad, broad + child_broad, seen + child_seen
-    return bad, broad, seen
+        kid = scan(folder, child, forbid, run_folder, lines, depth + 1)
+        bad, broad, seen, cited = bad + kid[0], broad + kid[1], seen + kid[2], cited + kid[3]
+    return bad, broad, seen, cited
 
 
 def main():
@@ -169,13 +202,16 @@ def main():
     folder = Path(args.folder)
     run_folder = Path(args.run_folder) if args.run_folder else None
     lines = own_lines(run_folder, args.forbid) if run_folder else None
-    bad, broad, seen = scan(folder, args.agent, args.forbid, run_folder, lines)
+    bad, broad, seen, cited = scan(folder, args.agent, args.forbid, run_folder, lines)
     if args.handback:
         Path(args.handback).write_bytes(handback(folder / f"agent-{args.agent}.jsonl").encode("utf-8"))
         print(f"Hand-back written to {args.handback}")
     failed = bool(bad)
     if args.forbid:
         print("FORBIDDEN FILE NAMED: " + ", ".join(sorted(set(bad))) if bad else "No call names a forbidden file.")
+        if cited:
+            print(f"{len(cited)} call(s) name a forbidden file only in text they write: "
+                  + "; ".join(sorted(set(cited))))
         if broad:
             print(f"{len(broad)} broad call(s) that could read files without naming them.")
         if lines is not None:
@@ -185,9 +221,9 @@ def main():
                 print("FORBIDDEN TEXT IN A RESULT: " + "; ".join(sorted(set(seen))))
             else:
                 print(f"None of the forbidden files' {counted} own line(s) shows up in any tool result.")
-        elif broad:
+        elif broad or cited:
             failed = True
-            print("Give --run-folder to check what the broad calls returned.")
+            print("Give --run-folder to check what the broad or citing calls returned.")
     return 1 if failed else 0
 
 

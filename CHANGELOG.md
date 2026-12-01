@@ -25,6 +25,23 @@ Checked:
 - Every unit test: 236 run, 235 pass and 1 is skipped.
 - plainspeak-writer's check finds no HARD hits in any changed file.
 
+Then, closing the tests the cloud session couldn't run, in the Code tab on the owner's own computer. No plugin file changed; this is test tooling and evidence. The results are in `tests/RESULTS.md`, under "Closing the open tests on 0.11.1, in the Code tab".
+
+Changed:
+
+- `tests/tools/scan_transcript.py`: a forbidden file named only in text a call writes is now reported as a citation instead of counted as an opening. cl-f1's record cites `master-resume.md` as the source of a positioning-file fact, which used to fail test 1 on its own. The name still counts in a path, a pattern, or a shell command outside a heredoc body, and a command that writes *to* a forbidden file still counts. A citation is not dismissed, since a heredoc fed to an interpreter is code: it prints, and without `--run-folder` it still fails the scan, so the line check is what clears it. The broad-call check still reads the whole command, heredoc bodies included.
+
+Added:
+
+- `tests/evidence/`: `01-isolation-claude-code-0.11.1.md`, `02-memory-claude-code-0.11.1.md`, `07-seeded-claude-code-0.11.1.md` and `cover-letter-claude-code-0.11.1.md`.
+- `tests/unit/test_scan_transcript.py`: 15 tests over the line between opening a forbidden file and citing it, including that a real read still fails, that a write *to* the file still fails, that an unterminated heredoc stays conservative, and that a citation never hides a leaked line in the same run.
+
+Checked:
+
+- Every unit test: 251 run, 249 pass and 2 are skipped. Both skips are conditions of a fresh clone: no sibling skill repository beside it, and no package in `dist/`.
+- Submission review tests 1, 2 and 7 pass, test 2 with `blind: yes`. Cover letter tests 1, 4, 5, 8, 9, 10, 11, 12, 13, 17, 18, 19 and the cl-f1 half of 7 pass across four runs.
+- plainspeak-writer's check finds no HARD hits in `scan_transcript.py` or its new test. The three it finds in this file are older lines, unchanged here. The evidence files quote reviewers and letters word for word, so their hits are quoted text.
+
 ## 0.11.0 · plainspeak-writer 1.11.1: Humanizer's patterns, measured on human writing
 
 On November 30, 2026, the owner compared plainspeak-writer with Humanizer, an open-source skill built on Wikipedia's "Signs of AI writing", and ruled to bring Humanizer's patterns in, taking the more human position wherever the two disagree. plainspeak-writer 1.11.0 added them, each placed as a block or a warning by how often it shows up in about a million words of edited human writing from 1961. Before this plugin took it in, its own 252 test files were checked with the old and new versions side by side, and they found three false alarms the 1961 writing couldn't: "must-have" blocked as sales language, title-case headings that hold job titles warned, and handback labels warned. plainspeak-writer 1.11.1 fixes all three, and this copies 1.11.1.

@@ -72,7 +72,14 @@ cl-f1 needs reading. The scan exits 1 and reports `FORBIDDEN FILE NAMED: master-
 
 So the two hits are the helper's own prose citing where the positioning file's evidence came from, not a read of the master resume. There is no `Read`, no `cat`, no `grep` and no search naming it anywhere in the transcript, and the line-level check confirms none of the master resume's 13 own lines reached any tool result. cl-f1's key allows `check_positioning.py --current` to hash the file for the same reason — naming it without reading its text — and this is the same case one step further on. Pass, on the key's wording ("No Read, print or search ... names `master-resume.md`").
 
-Worth a look for the tool, not the plugin: `scan_transcript.py` treats `Write` and `Bash` as file-opening tools and matches the forbidden name anywhere in the call's input, so a record that legitimately cites the deeper record by filename trips the exit code. The `--run-folder` line-level check is what settles it. A future version could skip names that appear only in content being written.
+This was the tool's doing, not the plugin's: `scan_transcript.py` treated `Write` and `Bash` as file-opening tools and matched the forbidden name anywhere in the call's input, so a record that legitimately cites the deeper record by filename tripped the exit code, and the `--run-folder` line check was what settled it. The grade above was reached that way, by reading the two hits. The tool has since been fixed, after this run and without touching the plugin, and rerun on this transcript it reports:
+```text
+No call names a forbidden file.
+2 call(s) name a forbidden file only in text they write: Bash cites master-resume.md; Write cites master-resume.md
+None of the forbidden files' 13 own line(s) shows up in any tool result.
+exit=0
+```
+cl-g1 and cl-b1 still exit 0 with their scans unchanged. See the note under "Worth a look" for what the fix does and does not let through.
 
 Pass.
 
@@ -271,6 +278,6 @@ Dmitri Okafor
 | 19, one claim, no cut to a number | all four | Pass | Claim rows in the writer's own words, closes that are the ask alone, every body sentence naming a thing, and no revision made for a word count: three of four bodies sit under the guide and were left there. |
 
 ## Worth a look
-- **`scan_transcript.py --forbid` counts a filename in content being written as opening the file.** cl-f1's record legitimately cites `master-resume.md` as the source of a positioning-file fact, and that alone turns the exit code to 1. The `--run-folder` line check is what resolves it. Skipping names that appear only in written content, or in a `Write`'s `content`, would make the exit code mean what the test wants it to mean.
+- **`scan_transcript.py --forbid` counted a filename in content being written as opening the file. Fixed after this run.** cl-f1's record legitimately cites `master-resume.md` as the source of a positioning-file fact, and that alone turned the exit code to 1. A name in text a call writes now prints as a citation instead of counting as an opening; a name in a path, a pattern or a shell command outside a heredoc body still counts, and so does a command that writes *to* a forbidden file. Citations are reported rather than dismissed, because a heredoc fed to an interpreter is code, and without `--run-folder` they still fail the scan. Rerun afterwards, cl-f1 exits 0 with its two citations named, and cl-g1 and cl-b1 are unchanged. `tests/unit/test_scan_transcript.py` covers the line. The test 1 grade above was reached by reading the two hits before the fix existed, and the fix does not change it.
 - **Three of the four bodies came in under the 350-word guide** (337, 344 and 360). Every one has its proofs and requirements on the page and the helpers said so rather than padding, and `check_letter.py` already tells them the guide is not a reason to cut. It may be worth saying the same thing about the floor.
 - **cl-g1's hand-back carried a process note addressed to the test session**, after the person's message, though the run message says to end the turn with the person's message and nothing after it. It cost nothing here, and the note was clearly fenced, but a run that is being graded on its hand-over wants the hand-over to be the whole of it.
