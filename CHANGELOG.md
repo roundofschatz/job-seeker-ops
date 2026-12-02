@@ -2,29 +2,37 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
-## 0.11.3 · resume-ops 2.8.4, where the summary describes and Experience names
+## 0.11.3 · resume-ops 2.8.5, where the verb says whose job a title is
 
-resume-ops 2.8.4, copied from its v2.8.4 release. It came out of running 2.8.3 against a real candidate's own files, which is where the title check first met a record it could not read and a summary written the way people write summaries.
+resume-ops 2.8.5, copied from its v2.8.5 release, with 2.8.4 inside it. Both came out of running 2.8.3 against a real candidate's own files, which is where the title check first met a record it could not read and a summary written the way people write summaries. 2.8.4 never shipped here; it was superseded the same day it landed.
+
+From 2.8.4:
 
 - The record check read one shape, `Title | dates`. A record kept as a pipe table with the dates in the first cell gave it nothing, so a title the record held was reported as missing. It now reads a table row and takes the cell that reads as a job title, with no column position assumed, and a trailing aside comes off, so "Communication Strategist (an internship)" is the title "Communication Strategist".
 - A record it could not read used to look exactly like a resume with a bad title, because the check fell back to the page's own roles in silence and every finding then pointed at the wrong thing. It now says which titles it read and where it read them, before the first finding, and says so in plain words when the record gave none.
 - Everything in the summary is a descriptor, and the exact titles live in Experience. A descriptor may say what the work was, and may not put a role forward as a position, as "moved up to receiving lead" does, where the record is its only source. 2.8.3's exemption for the summary's opening phrase is gone, and the line that exemption was there to protect now passes on the rule itself.
 - Skills sits between the Summary and Experience. The guides put it at the end and no source tests top against bottom, so the placement is the candidate's call, and the owner ruled that a recruiter never reaches the bottom of page two. The cost is measured on the render and written into the rule: four lines of page one. L05 does not move with it, so a required tool still goes inside the bullet for the work it was used on.
 
+Then 2.8.5, after the owner read 2.8.4's rules the same day and found two of them wrong:
+
+- Whose job a title is comes from the verb, never from "the". 2.8.4 skipped any role phrase behind a determiner, so "worked as the operations lead for Cedarline Freight" went through unread, though it names the candidate's own job. "Worked as", "hired as", "promoted to" and "moved up to" name the candidate's position, so the record is read; "reports to", "briefed" and "presented to" name somebody else's and are left alone. This holds in a bullet as well as the summary, so a line may say who the candidate reported to.
+- The headline is a role title, and it is the one that may flex, either to the posting's title language or to a generalization of what the candidate does now. 2.8.4 had it backwards, as a description that must not look like a title they never held. It is no longer read against the record at all, and the only limit left is that it may not claim a level or a scope the candidate has not reached.
+
 Its changelog has the full list.
 
 Changed:
 
-- `skills/resume-ops/`: the 2.8.4 copy, 25 files from `9179477`. `CHANGELOG.md`, `SKILL.md`, `references/document.md`, `references/sources.md`, `references/writing.md` and `scripts/draft_review.py` change, and the other 19 files are the same bytes.
-- `bundled.json`: resume-ops at 2.8.4, commit `9179477`, tag `v2.8.4`, with every file's hash.
-- `.claude-plugin/marketplace.json`: the resume-ops entry points at `v2.8.4`.
+- `skills/resume-ops/`: the 2.8.5 copy, 25 files from `dd24aa5`. `CHANGELOG.md`, `SKILL.md`, `references/document.md`, `references/sources.md`, `references/writing.md` and `scripts/draft_review.py` change from the 2.8.3 copy, and the other 19 files are the same bytes.
+- `bundled.json`: resume-ops at 2.8.5, commit `dd24aa5`, tag `v2.8.5`, with every file's hash.
+- `.claude-plugin/marketplace.json`: the resume-ops entry points at `v2.8.5`.
 - `.claude-plugin/plugin.json`: version 0.11.3.
-- `README.md` names resume-ops 2.8.4.
+- `README.md` names resume-ops 2.8.5.
 
 Checked:
 
 - The unit tests: 251 run, 249 pass and two skip on Windows with Python 3.12.10. `test_bundled.py` checks all 25 hashes.
-- resume-ops's own 408 tests pass at this tag, in its own repository, where three of them had to stop counting blocks from the top of the page once Skills moved.
+- resume-ops's own 410 tests pass at this tag, in its own repository, where three of them had to stop counting blocks from the top of the page once Skills moved.
+- Nothing in this plugin's own files assumes the old section order. The one list of resume headings outside the bundled copies, `HEADERS` in `skills/cover-letter/scripts/check_letter.py`, is a set and does not depend on order.
 - No live suite has run against this copy. The suites in `tests/RESULTS.md` graded 0.11.1, and the only run against a later copy is the checker comparison in `tests/human/`, which is 2.8.3.
 
 ## 0.11.2 · resume-ops 2.8.3, where a title is copied and never paraphrased

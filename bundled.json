@@ -31,20 +31,20 @@
       }
     },
     "resume-ops": {
-      "version": "2.8.4",
+      "version": "2.8.5",
       "repository": "https://github.com/roundofschatz/resume-ops",
-      "ref": "v2.8.4",
-      "commit": "9179477392e6a890d2190f8eecee7e661f22db48",
+      "ref": "v2.8.5",
+      "commit": "dd24aa5ac2bd2d7e5ae9c3f3196121edcb50f974",
       "source": "skills/resume-ops",
       "left_out": [
         "tests/"
       ],
       "files": {
-        "CHANGELOG.md": "0c9d5c58e6a2cffcf8382f48c54596cf199cd3cace3ae0f1b88c25744cba2702",
+        "CHANGELOG.md": "4bccf4db992ef3c4da713542502cbc5cbce42e9faadd7a0dffd8746f29520a82",
         "LICENSE": "497979ecc48796848595b2fb4b711eecaf630da0b090bce8f071397e1f79cd3f",
         "README.md": "938f45de6793a05bc9f1582b7f9d02ab1532157a73020e347c8c5f82e495a61e",
-        "SKILL.md": "a1c0fb73b6ea0dfcecb48c8697967ecaef19b0c5de6ce364724db1178c6d10f0",
-        "references/document.md": "595cacc32da4ddc7542ae9ca78088e33365784300890f3a303a60af45867cc90",
+        "SKILL.md": "eb19c10adc4660e450c4f9086a52feed8f4d0438286d1c21e0db5d5c58010188",
+        "references/document.md": "60762faa9ae947e7737996cf120efaae973023b0c0122b1520203d0cc28dcf40",
         "references/intake.md": "977b7e7a36e2049817e040370c917bb8ccfb42a7cbf5de558d246b5dd04919a8",
         "references/readers.md": "9cf5d4b6c2112c78e80859dd54733dddad725030c28ed2418d9cf34dc8e69654",
         "references/sources.md": "b15c27e80ffde4d71d0ea86bfe6fde089786f888730b4fa4e6b467afafb08b01",
@@ -54,7 +54,7 @@
         "scripts/build_resume.py": "d11ff677dbfce451266caba3c91832af8224dcd0e4f2fcb409b51f60aa45a13a",
         "scripts/corpus_triage.py": "cf475d10065e149210de2269c8727c9058b99fa0a1d172b4c0be3e8262b3f760",
         "scripts/detect_ats.py": "3fb0f46473130cfc1b345c8d4dd7e7fc242b39b809b5fb81a3a49ce0f36a8d29",
-        "scripts/draft_review.py": "dbe488158023fa8b2ded7a0ef60e3ab40a86d2ca9b6fdbdae004cd5abf2a60f4",
+        "scripts/draft_review.py": "e1f0656f21d2f8d9700caae1faca83d4cf3ff71caae821994ce83dccc0af4249",
         "scripts/parse_check.py": "ce5e94e69ee11fbb70c4c36eb0d613a39751878aeae46e4d402d75ad0757b555",
         "scripts/positioning_check.py": "81bea42aae35c21b0b678a49407247a62ed5299e95f533bcb3d7bf2b952039d1",
         "scripts/profile_check.py": "8644c94896410434a6dbfb8c431846155ad3e961baa48b86a4099ecaa60003b5",
