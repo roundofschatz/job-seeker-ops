@@ -2,6 +2,36 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
+## 0.11.4 · resume-ops 2.8.6, the roles table and not every table
+
+resume-ops 2.8.6, copied from its v2.8.6 release. It closes a regression this plugin published in 0.11.3, and five other defects, all found by the first live build on 2.8.5 against a real capabilities register rather than a fixture.
+
+- **The regression.** Passing `--record` at the kind of register the 2.8.4 reader was built for gave five hard FAILs, every one of them false, where the same page with no record gave none. The documented usage made the page worse than leaving it off, and the skill says to fix every FAIL. 2.8.4 took any cell that read like a job title, with no test of which table its row belonged to, and on a real register that accepted 37 cells where 13 were titles, a Windows file path and a GitHub URL among them. Their nouns became role nouns the page was measured against, so a bullet failed for naming a "business idea" or a "turning workshop". The reader now finds the table's header row and reads only the column the header names, and a table naming no such column gives nothing, which is how an index of the work stays out.
+- A bullet describes the work, the same as the summary. The gate that 2.8.4 put on the summary never reached bullets, so one sentence passed in a summary and failed as a bullet. A bullet may now name a colleague's job without claiming it. The title line and the earlier-career line name positions outright and are still read whole.
+- A role word in front of a noun modifies it and claims nothing: "the county open space's executive team" names a team.
+- The Skills line's one rendered line is enforced, in `widow_check.py`. 0.11.3 stated the page-one cost as a flat four lines, which was measured on a fixture page; a real Skills line wrapped to three rendered lines and the block cost six. `document.md` now states it as it behaves, four lines held to one rendered line and another for every line it wraps to.
+- A certification is proven by the credential and never by the topic. `requirement_check.py` reads one against Certifications and Education only, so a real gap stops being marked as covered.
+- `build_resume.py`'s source-format example still taught the pre-2.8.4 section order, and `document.md`'s headline example claimed the level its own rule forbids. Both now teach their rules.
+
+Its changelog has the full list.
+
+Changed:
+
+- `skills/resume-ops/`: the 2.8.6 copy, 25 files from `fdead8f`. Seven change from the 2.8.5 copy: `CHANGELOG.md`, `SKILL.md`, `references/document.md`, `scripts/build_resume.py`, `scripts/draft_review.py`, `scripts/requirement_check.py` and `scripts/widow_check.py`.
+- `bundled.json`: resume-ops at 2.8.6, commit `fdead8f`, tag `v2.8.6`, with every file's hash.
+- `.claude-plugin/marketplace.json`: the resume-ops entry points at `v2.8.6`.
+- `.claude-plugin/plugin.json`: version 0.11.4.
+- `README.md` names resume-ops 2.8.6.
+
+Checked:
+
+- The unit tests: 251 run, 249 pass and two skip on Windows with Python 3.12.10. `test_bundled.py` checks all 25 hashes.
+- The regression, on the page and the register that produced it: 13 titles read where 2.8.5 read 37, and `FAIL: none` with the record and without it alike, where 2.8.5 gave five false FAILs with it and none without.
+- Writer E's committed resume reads her three held titles and gives `FAIL: none`.
+- Nothing in this plugin's own files calls the two functions whose signatures changed, `table_titles`, now `(cells, columns)`, and `widow_check.check()`, now returning five values.
+- resume-ops's own 436 tests pass at this tag, in its own repository.
+- The live build that found all six defects ran on 2.8.5. No page has been built by this copy.
+
 ## 0.11.3 · resume-ops 2.8.5, where the verb says whose job a title is
 
 resume-ops 2.8.5, copied from its v2.8.5 release, with 2.8.4 inside it. Both came out of running 2.8.3 against a real candidate's own files, which is where the title check first met a record it could not read and a summary written the way people write summaries. 2.8.4 never shipped here; it was superseded the same day it landed.
