@@ -209,6 +209,7 @@ job-seeker-ops/
 ├── skills/resume-ops/              a copy of resume-ops, never edited here
 ├── bundled.json                    where each copy came from, with every file's hash
 ├── tools/sync_bundled.py           copies a release of either skill into skills/
+├── tools/update_writer.py          takes plainspeak-writer's newest release when the tests pass; a daily job runs it
 ├── tools/release_notes.py          writes a release's title and notes from the changelog
 ├── tests/                          tests and test pieces, left out of the install zip
 ├── README.md
@@ -218,7 +219,7 @@ job-seeker-ops/
 
 ## Tests
 
-- `python3 tests/unit/run_tests.py` runs every unit test: the tests for career intake's questions, workbook and checks, for `build_packet.py` and `check_positioning.py`, for cover letter's two scripts and its sources, the check that `plugin.json`, the changelog and a built package agree, and the check that each bundled copy matches its release.
+- `python3 tests/unit/run_tests.py` runs every unit test: the tests for career intake's questions, workbook and checks, for `build_packet.py` and `check_positioning.py`, for cover letter's two scripts and its sources, the check that `plugin.json`, the changelog and a built package agree, the check that each bundled copy matches its release, and the check that the plainspeak-writer copy still has the steps, files, options and letter floor the cover letter and its script expect.
 - `tests/RUN-TESTS.md` holds submission review's live tests: isolation, leaks, seeded flaws, repeat runs and the rest.
 - `tests/RUN-TESTS-positioning.md` holds candidate positioning's live tests. Every test piece comes from made-up writers. One of them, writer H, applies to a real posting, which isn't stored here.
 - `tests/RUN-TESTS-cover-letter.md` holds cover letter's live tests, with made-up writers too.
@@ -232,6 +233,7 @@ job-seeker-ops/
 - Give every change to a shipped file a new version, with its entry at the top of `CHANGELOG.md`.
 - Let the workflow publish the release. When a new version in `plugin.json` lands on main, `.github/workflows/release.yml` builds the package from that commit, checks it with `tests/unit/test_version.py`, and publishes it with the changelog entries since the last release as notes. It builds the package with the same command you'd run by hand, so the package matches the commit byte for byte: `git archive --format=zip --prefix=job-seeker-ops/ -o dist/job-seeker-ops.plugin HEAD .claude-plugin/plugin.json agents skills README.md CHANGELOG.md LICENSE`.
 - Never edit `skills/plainspeak-writer/` or `skills/resume-ops/` here. Change the skill in its own repository and release it there, then copy the release in with `python tools/sync_bundled.py <name> --repo <its clone> --ref <tag>`.
+- plainspeak-writer releases come in by themselves. Once a day, `.github/workflows/update-writer.yml` checks plainspeak-writer for a new release tag and runs `tools/update_writer.py`. The script copies the release in, moves the marketplace entry and this README to it, raises the version and adds a changelog entry. The job pushes only when every unit test passes, then starts the release workflow. When a test fails, nothing changes and the run fails. When the plugin starts to rely on something new in plainspeak-writer, add a test for it to `tests/unit/test_writer_fits.py`.
 
 **How the bundled copies stay exact.** `bundled.json` names the commit each copy came from, with a hash for every file. A unit test fails when a copy differs from those hashes, and when the skill's own repository sits beside this one, the test checks the hashes against that commit too. Each tool's own tests stay in its own repository, which runs them. The cover letter skill tells Claude to load the plainspeak-writer copy that sits beside its own folder.
 

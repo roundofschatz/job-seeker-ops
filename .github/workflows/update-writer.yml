@@ -1,0 +1,53 @@
+# Once a day, checks plainspeak-writer for a new release. When there is one,
+# tools/update_writer.py copies it in, moves the marketplace entry and README to
+# it, raises the plugin's version, adds a CHANGELOG.md entry and runs the unit
+# tests. If they pass, this pushes to main and starts the Release workflow,
+# which a push from this job wouldn't start on its own. If they fail, nothing is
+# pushed, the plugin stays on the version it had, and the run fails, so GitHub
+# emails. Start it by hand from the Actions tab with "Run workflow".
+name: Update plainspeak-writer
+
+on:
+  schedule:
+    - cron: "41 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: update-writer
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Get plainspeak-writer and its release tags
+        run: git clone --quiet https://github.com/roundofschatz/plainspeak-writer ../plainspeak-writer
+
+      - name: Copy the newest release in and run the tests
+        run: python3 tools/update_writer.py --repo ../plainspeak-writer --summary "$RUNNER_TEMP/message.txt"
+
+      - name: Push the update and release it
+        run: |
+          if [ ! -f "$RUNNER_TEMP/message.txt" ]; then
+            echo "No new plainspeak-writer release."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit --quiet --file "$RUNNER_TEMP/message.txt"
+          git pull --rebase --quiet origin main
+          git push --quiet origin HEAD:main
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main

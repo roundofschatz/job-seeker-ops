@@ -2,6 +2,28 @@
 
 Every change to this plugin is logged here: what was added, changed or removed, and why. Nothing comes out without a line saying so. Newest first.
 
+## 0.11.5 · plainspeak-writer releases arrive by themselves
+
+A new plainspeak-writer release now reaches this plugin without anyone copying it in. Once a day, a GitHub job checks plainspeak-writer for a new release tag. When it finds one, it copies the release in, runs every unit test and pushes only when they all pass. raise-ops, the owner's private plugin, got the same job on the same day, so a change made once in plainspeak-writer's own repository reaches both.
+
+Added:
+
+- `.github/workflows/update-writer.yml`, the daily job. After a push it starts the release workflow, since a push the job makes wouldn't start that workflow on its own. "Run workflow" on the Actions tab starts it by hand.
+- `tools/update_writer.py`. It copies the newest release in with `sync_bundled.py`, moves the marketplace's plainspeak-writer entry and the README to it, raises the version one step and writes the changelog entry, with the test count. When a test fails, it puts every file back and exits 1, so the job pushes nothing. When the changelog opens with an "Unreleased" entry, it adds a line there and leaves the version alone, so unfinished work never ships with an update.
+- `tests/unit/test_writer_fits.py`, four tests of the plugin's ties to plainspeak-writer: the steps the cover letter skill cites, the files it names, the checker options the scripts pass, and the letter floor, which `check_letter.py` keeps in step with plainspeak-writer's letter guide. The real-checker tests in `test_check_letter.py` and `test_check_positioning.py` already guard the rest.
+
+Changed:
+
+- `README.md`: the file list, the tests and the contributing notes describe the job.
+- `.claude-plugin/plugin.json`: version 0.11.5.
+
+Checked:
+
+- The unit tests: 255 run, all pass, on Linux with Python 3.13.
+- A trial on a scratch copy of this repository with three test releases of plainspeak-writer. 1.11.3 dropped the workshop guide, which this plugin doesn't use: the script took it, version 0.11.5, with the marketplace entry, the README and a changelog entry that `release_notes.py` reads, and a second run did nothing. 1.11.4 raised the letter floor to 300 words: the floor test failed, every file went back, and the script exited 1.
+
+One check the job skips: the side-by-side run of an old and a new checker over the plugin's test files, which found three false alarms before 1.11.1 came in. A release that passes the unit tests goes out without it.
+
 ## 0.11.4 · resume-ops 2.8.6, the roles table and not every table
 
 resume-ops 2.8.6, copied from its v2.8.6 release. It closes a regression this plugin published in 0.11.3, and five other defects, all found by the first live build on 2.8.5 against a real capabilities register rather than a fixture.
